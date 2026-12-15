@@ -31,6 +31,15 @@ jobs:
       - name: Build Fabric mod and resource pack
         run: gradle build buildResourcePack
 
+      - name: Store reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: reports
+          path: |
+            **/build/reports/
+            **/build/test-results/
+
       - name: Find JAR file
         id: find_jar
         run: echo "JAR_FILE=$(find build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*-sources.jar')" >> $GITHUB_ENV

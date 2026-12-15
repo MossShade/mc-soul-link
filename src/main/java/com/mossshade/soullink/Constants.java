@@ -17,7 +17,6 @@ public class Constants {
 
 	public static final String SOULLINK_FRAGMENTATION_DAMAGE_TYPE = "soullink_fragmentation_damage_type";
 
-	public static final float DEFAULT_MAX_HEALTH = 20f;
 	public static final int DEFAULT_MAX_FOOD_LEVEL = 20;
 	public static final float DEFAULT_SATURATION_LEVEL = 5f;
 	public static final float DEFAULT_EXHAUSTION = 0f;

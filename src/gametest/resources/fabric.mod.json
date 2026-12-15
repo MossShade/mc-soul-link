@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "id": "soullink-mod-test",
+  "version": "1.0.0",
+  "name": "Soullink",
+  "icon": "assets/soullink/icon.png",
+  "environment": "server",
+  "entrypoints": {
+    "fabric-gametest": [
+      "com.mossshade.soullink.SoulLinkGameTest",
+      "com.mossshade.soullink.SoulLinkTotemGameTest",
+      "com.mossshade.soullink.SoulLinkDeathGameTest"
+    ]
+  }
+}

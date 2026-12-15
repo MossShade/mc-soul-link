@@ -11,7 +11,6 @@ public class LocalizedText {
 
     public static MutableComponent getTranslatableWithFallback(String key, Object... args) {
         return Component.translatableWithFallback(key, Component.translatable(key, args).getString(), args);
-//        return Component.translatable(key, args);
     }
 
 }

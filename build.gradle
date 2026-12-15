@@ -19,22 +19,56 @@ repositories {
 
 }
 
+configurations {
+	mockitoAgent
+}
+
 dependencies {
 	minecraft "com.mojang:minecraft:${project.minecraft_version}"
 	implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+
+	testImplementation "net.fabricmc:fabric-loader-junit:${project.loader_version}"
+	testImplementation "org.mockito:mockito-core:5.19.0"
+
+	mockitoAgent("org.mockito:mockito-core:5.19.0") {
+		transitive = false
+	}
+}
+
+test {
+	useJUnitPlatform()
+
+	workingDir = file('run')
+	outputs.upToDateWhen { false }
+
+	jvmArgs += "-javaagent:${configurations.mockitoAgent.asPath}"
+}
+
+fabricApi {
+	configureTests {
+		createSourceSet = true
+		modId = "${archives_base_name}-mod-test"
+		enableGameTests = true
+		enableClientGameTests = false
+		eula = true
+	}
 }
 
 processResources {
-	inputs.property "version", project.version
-	inputs.property "minecraft_version", project.minecraft_version
-	inputs.property "loader_version", project.loader_version
+	def project_version = project.version
+	def minecraft_version = project.minecraft_version
+	def loader_version = project.loader_version
+
+	inputs.property "version", project_version
+	inputs.property "minecraft_version", minecraft_version
+	inputs.property "loader_version", loader_version
 	filteringCharset = "UTF-8"
 
 	filesMatching("fabric.mod.json") {
-		expand "version": project.version,
-				"minecraft_version": project.minecraft_version,
-				"loader_version": project.loader_version
+		expand "version": project_version,
+				"minecraft_version": minecraft_version,
+				"loader_version": loader_version
 	}
 }
 
@@ -65,8 +99,8 @@ jar {
 // Build resource pack
 def fabricModJsonFile = file("src/main/resources/fabric.mod.json")
 def fabricModMetadata = new JsonSlurper().parse(fabricModJsonFile)
-def resourcePackName = fabricModMetadata.name
-def resourcePackIconPath = fabricModMetadata.icon
+def resourcePackName = fabricModMetadata.name as String
+def resourcePackIconPath = fabricModMetadata.icon as String
 def resourcePackSupportedFormats = project.pack_supported_formats
 		.split(',')
 		.collect { it.trim() }

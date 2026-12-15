@@ -7,6 +7,8 @@ import net.minecraft.server.level.ClientInformation;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.damagesource.DamageSource;
+import org.jspecify.annotations.NonNull;
+
 import java.util.UUID;
 
 public class PoolMockPlayer extends ServerPlayer {
@@ -30,7 +32,7 @@ public class PoolMockPlayer extends ServerPlayer {
 	}
 
 	@Override
-	public boolean hurtServer(ServerLevel world, DamageSource source, float amount) {
+	public boolean hurtServer(@NonNull ServerLevel world, @NonNull DamageSource source, float amount) {
 		this.poolManager.addDamage(amount);
 		return true;
 	}

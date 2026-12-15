@@ -10,6 +10,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nothing brewing currently.
 
 
+## [1.0.6] - 2026-12-14
+
+### Changes
+- Update to Minecraft version 26.4
+- Update Gradle to 9.9.4
+- Add automated testing
+
+
 ## [1.0.5] - 2026-09-27
 
 ### Changes

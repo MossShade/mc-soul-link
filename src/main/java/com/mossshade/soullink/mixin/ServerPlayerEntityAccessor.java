@@ -10,9 +10,6 @@ public interface ServerPlayerEntityAccessor {
 	@Accessor("lastSentHealth")
 	void setLastSentHealth(float value);
 
-	@Accessor("lastSentHealth")
-	float getLastSentHealth();
-
 	@Accessor("lastSentFood")
 	void setLastSentFood(int value);
 

@@ -7,7 +7,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.Mth;
 import net.minecraft.util.datafix.DataFixTypes;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -52,13 +51,9 @@ public class SharedPoolState extends SavedData {
 
 	public SharedPoolState() {
 		Holder<Attribute> maxHealthRegistry = Attributes.MAX_HEALTH;
-		if (maxHealthRegistry != null && maxHealthRegistry.value() != null && maxHealthRegistry.value() != null) {
-			this.maxHealth = (float) maxHealthRegistry.value().getDefaultValue();
-		} else {
-			this.maxHealth = Constants.DEFAULT_MAX_HEALTH;
-		}
+        this.maxHealth = (float) maxHealthRegistry.value().getDefaultValue();
 
-		this.maxFoodLevel = Constants.DEFAULT_MAX_FOOD_LEVEL;
+        this.maxFoodLevel = Constants.DEFAULT_MAX_FOOD_LEVEL;
 
 		this.initValues();
 	}
@@ -82,7 +77,7 @@ public class SharedPoolState extends SavedData {
 	}
 
 	public void setHealth(float health) {
-		this.health = Mth.clamp(health, 0.0F, this.maxHealth);
+		this.health = Math.clamp(health, 0.0F, this.maxHealth);
 	}
 
 	public int getFoodLevel() {
@@ -90,7 +85,7 @@ public class SharedPoolState extends SavedData {
 	}
 
 	public void setFoodLevel(int foodLevel) {
-		this.foodLevel = Mth.clamp(foodLevel, 0, this.maxFoodLevel);
+		this.foodLevel = Math.clamp(foodLevel, 0, this.maxFoodLevel);
 	}
 
 	public float getSaturationLevel() {
@@ -98,7 +93,7 @@ public class SharedPoolState extends SavedData {
 	}
 
 	public void setSaturationLevel(float saturationLevel) {
-		this.saturationLevel = Mth.clamp(saturationLevel, 0.0F, (float)this.foodLevel);
+		this.saturationLevel = Math.clamp(saturationLevel, 0.0F, (float)this.foodLevel);
 	}
 
 	public float getExhaustion() {
@@ -106,7 +101,7 @@ public class SharedPoolState extends SavedData {
 	}
 
 	public void setExhaustion(float exhaustion) {
-		this.exhaustion = Mth.clamp(exhaustion, 0, 40.0F);
+		this.exhaustion = Math.clamp(exhaustion, 0, 40.0F);
 	}
 
 	public int getFoodTickTimer() {

@@ -14,6 +14,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.food.FoodData;
 import net.minecraft.world.level.Level;
 import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
@@ -33,10 +34,8 @@ public class PlayerEntityMixin {
 
 	@Inject(method = "actuallyHurt", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;setHealth(F)V", shift = At.Shift.AFTER))
 	public void actuallyHurt(ServerLevel level, DamageSource source, float dmg, CallbackInfo ci) {
-		Player self = (Player)(Object) this;
-		if (!(self instanceof ServerPlayer player)) return;
-		if (player == null || player.getGameProfile() == null || player instanceof PoolMockPlayer) return;
-		if (ConfigManager.isDisabled()) return;
+		ServerPlayer player = getPlayer();
+		if (player == null) return;
 
 		SharedPoolManager poolManager = PoolAPI.get(player);
 
@@ -48,10 +47,8 @@ public class PlayerEntityMixin {
 
 	@Inject(method = "causeFoodExhaustion", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/food/FoodData;addExhaustion(F)V", shift = At.Shift.AFTER))
 	public void causeFoodExhaustion(float amount, CallbackInfo ci) {
-		Player self = (Player)(Object) this;
-		if (!(self instanceof ServerPlayer player)) return;
-		if (player == null || player.getGameProfile() == null || player instanceof PoolMockPlayer) return;
-		if (ConfigManager.isDisabled()) return;
+		ServerPlayer player = getPlayer();
+		if (player == null) return;
 
 		SharedPoolManager poolManager = PoolAPI.get(player);
 
@@ -60,5 +57,14 @@ public class PlayerEntityMixin {
 		poolManager.dirtyTracker.markDirty(player.getUUID());
 		poolManager.addExhaustion(amount);
 	}
+
+	@Unique
+    private ServerPlayer getPlayer() {
+		Player self = (Player)(Object) this;
+		if (!(self instanceof ServerPlayer player)) return null;
+		if (player == null || player.getGameProfile() == null || player instanceof PoolMockPlayer) return null;
+		if (ConfigManager.isDisabled()) return null;
+        return player;
+    }
 
 }

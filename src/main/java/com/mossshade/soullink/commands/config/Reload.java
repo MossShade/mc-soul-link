@@ -3,7 +3,6 @@ package com.mossshade.soullink.commands.config;
 import com.mojang.brigadier.Command;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mossshade.soullink.Constants;
 import com.mossshade.soullink.config.ConfigManager;
 import com.mossshade.soullink.utils.LocalizedText;
@@ -17,7 +16,7 @@ public class Reload implements Command<CommandSourceStack> {
 	}
 
 	@Override
-	public int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+	public int run(CommandContext<CommandSourceStack> context) {
 		CommandSourceStack serverCommandSource = context.getSource();
 
 		ConfigManager.load();

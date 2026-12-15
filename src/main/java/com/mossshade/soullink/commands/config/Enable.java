@@ -4,26 +4,26 @@ import com.mojang.brigadier.Command;
 import com.mojang.brigadier.arguments.BoolArgumentType;
 import com.mojang.brigadier.builder.LiteralArgumentBuilder;
 import com.mojang.brigadier.context.CommandContext;
-import com.mojang.brigadier.exceptions.CommandSyntaxException;
 import com.mossshade.soullink.Constants;
 import com.mossshade.soullink.commands.Config;
 import com.mossshade.soullink.config.ConfigManager;
 import com.mossshade.soullink.utils.LocalizedText;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.arguments.BooleanArgument;
 
 public class Enable implements Command<CommandSourceStack> {
 
 	public static void register(LiteralArgumentBuilder<CommandSourceStack> root) {
 		root.then(Commands.literal(Constants.COMMAND_CONFIG_ENABLE)
-				.then(Commands.argument(Constants.COMMAND_CONFIG_ARG, BoolArgumentType.bool())
+				.then(Commands.argument(Constants.COMMAND_CONFIG_ARG, BooleanArgument.bool())
 						.executes(new Enable())
 				)
 		);
 	}
 
 	@Override
-	public int run(CommandContext<CommandSourceStack> context) throws CommandSyntaxException {
+	public int run(CommandContext<CommandSourceStack> context) {
 		boolean enabled = BoolArgumentType.getBool(context, Constants.COMMAND_CONFIG_ARG);
 
 		CommandSourceStack serverCommandSource = context.getSource();
