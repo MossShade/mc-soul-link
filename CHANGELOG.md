@@ -10,6 +10,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Nothing brewing currently.
 
 
+## [1.0.7] - 2026-12-17
+
+### Changes
+- Update to Minecraft version 26.4.1
+- Update GitHub workflow action versions
+
 ## [1.0.6] - 2026-12-14
 
 ### Changes
