@@ -7,8 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 
 ## [Unreleased]
-- Nothing brewing currently.
+- Thorough automated testing for all features such as healing
 
+## [1.0.8] - 2026-12-22
+
+### Fixed
+- Fix issue with natural healing
 
 ## [1.0.7] - 2026-12-17
 
@@ -21,6 +25,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changes
 - Update to Minecraft version 26.4
 - Update Gradle to 9.9.4
+
+### Added
 - Add automated testing
 
 

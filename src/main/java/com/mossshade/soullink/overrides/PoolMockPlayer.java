@@ -32,6 +32,13 @@ public class PoolMockPlayer extends ServerPlayer {
 	}
 
 	@Override
+	public void healNaturally(final float heal) {
+		if (heal > 0.0F && this.canHealNaturally()) {
+			this.poolManager.addHeal(heal);
+		}
+	}
+
+	@Override
 	public boolean hurtServer(@NonNull ServerLevel world, @NonNull DamageSource source, float amount) {
 		this.poolManager.addDamage(amount);
 		return true;
