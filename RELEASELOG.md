@@ -2,7 +2,7 @@
 A server-sided Minecraft Fabric mod that adds a co-op SoulLink challenge mechanic.
 
 ## Fixed
-- Fix issue with natural healing
+- Fix mod not working in single player
 
 ## Known Issues
 - None

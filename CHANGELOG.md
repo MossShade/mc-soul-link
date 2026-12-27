@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ## [Unreleased]
 - Thorough automated testing for all features such as healing
 
+## [1.0.9] - 2026-12-27
+
+### Fixed
+- Fix mod not working in single player
+
 ## [1.0.8] - 2026-12-22
 
 ### Fixed
